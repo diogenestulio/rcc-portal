@@ -5,7 +5,7 @@ import { Arte2027, FitasChama } from "@/components/site/Palavra2027";
 
 export const metadata: Metadata = {
   title: "Palavra Norteadora 2027",
-  description: "“Amamos, porque Deus nos amou primeiro” (cf. 1Jo 4,19): a Palavra Norteadora da RCC do Brasil para 2027 e o significado da arte.",
+  description: "“Amamos, porque Deus nos amou primeiro” (cf. 1Jo 4,19): a Palavra Norteadora da RCC do Brasil para 2027, os temas dos encontros e o significado da arte.",
   alternates: { canonical: "/palavra-norteadora-2027" },
 };
 
@@ -29,6 +29,38 @@ const CORES = [
   { nome: "Laranja-chama", hex: "#FF9100", classe: "bg-chama" },
 ];
 
+/** Fonte: notícia oficial "RCCBRASIL define Palavra Norteadora e temas para 2027". Texto resumido em palavras
+ *  próprias; títulos dos temas e passagens bíblicas transcritos como publicados. */
+const FONTE = "https://rccbrasil.org.br/blog/rccbrasil-define-palavra-norteadora-e-temas-para-2027/";
+
+const TEMAS: { evento: string; tema: string; ref: string; pregacoes?: { t?: string; p: string; ref: string }[]; nota?: string }[] = [
+  {
+    evento: "Encontros de Carnaval", tema: "Ó Deus, vós pensastes em mim e não abandonastes os que vos amam", ref: "Dn 14,37",
+    pregacoes: [
+      { t: "Amor de Deus", p: "Ó Deus, vós pensastes em mim, vós não abandonastes os que vos amam", ref: "Dn 14,37" },
+      { t: "Pecado e Salvação", p: "Despojai-vos do homem velho", ref: "Ef 4,22b" },
+      { t: "Fé e Conversão", p: "Felizes aqueles que creem sem ter visto", ref: "Jo 20,29b" },
+      { t: "Senhorio de Jesus", p: "E toda língua confesse que Jesus Cristo é o Senhor", ref: "cf. Fl 2,11" },
+      { t: "Cura Interior", p: "Ele cura os que têm o coração ferido e cuida-lhes das chagas", ref: "Sl 146,3" },
+      { t: "Batismo no Espírito Santo", p: "Vou fazer reentrar em vós o sopro da vida", ref: "Ez 37,5b" },
+      { t: "Amor Fraterno", p: "Amai-vos, pois, uns aos outros, ardentemente e do fundo do coração", ref: "1Pd 1,22b" },
+    ],
+  },
+  {
+    evento: "Encontros de Pentecostes", tema: "Derramarei o meu Espírito sobre todo ser vivo", ref: "Jl 3,1",
+    pregacoes: [
+      { p: "Amou-os até o fim", ref: "Jo 13,1c" },
+      { p: "Derramarei meu Espírito sobre todo ser vivo", ref: "Jl 3,1a" },
+      { p: "O Espírito do Senhor repousa sobre mim e me enviou a curar os corações doloridos", ref: "cf. Is 61,1" },
+    ],
+  },
+  { evento: "Cenáculo com Maria", tema: "Eles não têm mais vinho", ref: "cf. Jo 2,3b" },
+  {
+    evento: "Congressos Estaduais", tema: "Amamos, porque Deus nos amou primeiro", ref: "cf. 1Jo 4,19",
+    nota: "Os subsídios vão aprofundar também outras moções discernidas pelo Conselho, entre elas a parábola do Bom Samaritano.",
+  },
+];
+
 export default function PalavraNorteadora2027() {
   return (
     <>
@@ -39,8 +71,9 @@ export default function PalavraNorteadora2027() {
             <p className="sobretitulo">RCCBRASIL · 2027</p>
             <h1 id="titulo" className="mt-4 text-monumental text-bordo">Palavra Norteadora 2027</h1>
             <p className="mt-6 text-xl leading-relaxed text-tinta-2">
-              O Conselho Nacional da RCCBRASIL discerniu, para o ano de 2027, a passagem bíblica que vai conduzir os
-              trabalhos do Movimento em todo o país: <strong className="text-bordo">“Amamos, porque Deus nos amou primeiro”</strong> (cf. 1Jo 4,19).
+              A passagem bíblica que vai conduzir os trabalhos da RCC em todo o Brasil em 2027 é{" "}
+              <strong className="text-bordo">“Amamos, porque Deus nos amou primeiro”</strong> (cf. 1Jo 4,19), discernida pelo
+              Conselho Nacional da RCCBRASIL.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/grupos" variant="chama">Encontre um Grupo de Oração</ButtonLink>
@@ -52,6 +85,64 @@ export default function PalavraNorteadora2027() {
           </figure>
         </Container>
         <div className="filete-chama" aria-hidden="true" />
+      </section>
+
+      <section aria-labelledby="discernimento" className="py-16 sm:py-20">
+        <Container className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+          <div>
+            <p className="sobretitulo">Como foi escolhida</p>
+            <h2 id="discernimento" className="mt-3 text-[2.1rem] sm:text-[2.7rem]">Fruto de oração e discernimento</h2>
+            <div className="mt-5 space-y-4 text-lg text-tinta-2">
+              <p>
+                O Conselho Nacional da RCCBRASIL discerniu a Palavra Norteadora na manhã de sábado, 26 de setembro de 2026,
+                durante a Assembleia Ordinária em Aparecida (SP). Os conselheiros estavam reunidos desde quarta-feira, 23,
+                em dias de oração, escuta e partilha.
+              </p>
+              <p>
+                A Palavra aponta para a experiência do amor de Deus como fonte da vida fraterna: primeiro cada um é chamado
+                a experimentar esse amor; depois, a torná-lo concreto na relação com os irmãos.
+              </p>
+            </div>
+          </div>
+          <aside aria-labelledby="mocoes" className="self-start rounded-[var(--radius-lg)] border border-linha bg-creme p-6 sm:p-8">
+            <h3 id="mocoes" className="text-xl text-bordo">Temas que surgiram no discernimento</h3>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {["Amor de Deus", "Cura", "Cuidado com os enfermos", "O toque", "Presença junto aos irmãos", "O olhar de Jesus", "Senhorio de Cristo"].map((m) => (
+                <li key={m} className="rounded-full border border-pessego bg-papel px-3.5 py-1.5 text-tinta">{m}</li>
+              ))}
+            </ul>
+          </aside>
+        </Container>
+      </section>
+
+      <section aria-labelledby="temas" className="border-y border-linha bg-marfim-2/60 py-16 sm:py-20">
+        <Container>
+          <p className="sobretitulo">Encontros de 2027</p>
+          <h2 id="temas" className="mt-3 text-[2.1rem] sm:text-[2.7rem]">Os temas dos encontros</h2>
+          <p className="mt-3 max-w-2xl text-lg text-tinta-2">Na mesma assembleia, o Conselho Nacional definiu os temas dos principais encontros da RCCBRASIL para 2027.</p>
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            {TEMAS.map((t) => (
+              <article key={t.evento} className="rounded-[var(--radius-lg)] border border-linha bg-papel p-6 shadow-[var(--sombra)] sm:p-8">
+                <h3 className="text-[1.5rem] text-bordo">{t.evento}</h3>
+                <p className="mt-3 font-titulo text-lg italic text-tinta">“{t.tema}” <span className="not-italic text-tinta-3">({t.ref})</span></p>
+                {t.pregacoes && (
+                  <>
+                    <h4 className="mt-6 text-sm font-bold uppercase tracking-[.12em] text-goiaba">Pregações</h4>
+                    <ul className="mt-3 divide-y divide-linha border-t border-linha">
+                      {t.pregacoes.map((p) => (
+                        <li key={p.ref + p.p} className="py-3">
+                          {p.t && <strong className="block text-tinta">{p.t}</strong>}
+                          <span className="text-tinta-2">“{p.p}” ({p.ref})</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                {t.nota && <p className="mt-4 text-tinta-2">{t.nota}</p>}
+              </article>
+            ))}
+          </div>
+        </Container>
       </section>
 
       <section aria-labelledby="significado" className="py-16 sm:py-20">
@@ -104,8 +195,10 @@ export default function PalavraNorteadora2027() {
             <li>Sobre fundos escuros ou coloridos, use a versão em negativo (branca), como na página inicial.</li>
           </ul>
           <p className="mt-8 rounded-[var(--radius-lg)] border border-linha bg-papel p-5 text-sm text-tinta-3">
-            Arte e orientações: Manual de Aplicação da Arte da Palavra Norteadora 2027, da RCCBRASIL. Os arquivos oficiais e a
-            versão infantil são distribuídos pela RCCBRASIL. Peça os arquivos à <Link href="/a-rcc">coordenação da RCC</Link> da Arquidiocese.
+            Fonte: <a href={FONTE} rel="noopener noreferrer external">“RCCBRASIL define Palavra Norteadora e temas para 2027”<span className="sr-only"> (site externo)</span></a>, no
+            site da RCCBRASIL. Arte e orientações: Manual de Aplicação da Arte da Palavra Norteadora 2027. A RCCBRASIL anunciou que vai disponibilizar
+            os arquivos da identidade visual de 2027, com a versão infantil e a sugestão de arte para os Encontros de Carnaval e
+            Pentecostes, na área de downloads do seu portal. Em caso de dúvida, fale com a <Link href="/a-rcc">coordenação da RCC</Link> da Arquidiocese.
           </p>
         </Container>
       </section>
