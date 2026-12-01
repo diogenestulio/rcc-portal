@@ -50,7 +50,7 @@ export function ContentFields({ v = {}, disabled, imagens = [] }: { v?: Values; 
           <div><label htmlFor="data" className={field.label}>Data de início</label><input id="data" name="data" type="date" defaultValue={v.data ?? ""} className={field.input} /></div>
           <div><label htmlFor="data_fim" className={field.label}>Data de término</label><input id="data_fim" name="data_fim" type="date" defaultValue={v.dataFim ?? ""} className={field.input} /></div>
           <div className="sm:col-span-2"><label htmlFor="local" className={field.label}>Local</label><input id="local" name="local" maxLength={200} defaultValue={v.local ?? ""} className={field.input} placeholder="Ex.: Seul, Coreia do Sul · Canção Nova, Cachoeira Paulista (SP)" /></div>
-          <div className="sm:col-span-2"><label htmlFor="link" className={field.label}>Link da fonte oficial</label><input id="link" name="link" type="url" inputMode="url" defaultValue={v.link ?? ""} className={field.input} placeholder="https://" aria-describedby="link-dica" /><p id="link-dica" className={field.hint}>Site do Vaticano, da CNBB, da RCC Brasil ou da organização do evento. Sempre confira a informação na fonte.</p></div>
+          <div className="sm:col-span-2"><label htmlFor="link" className={field.label}>Link da fonte oficial</label><input id="link" name="link" type="url" inputMode="url" defaultValue={v.link ?? ""} className={field.input} placeholder="https://" aria-describedby="link-dica" /><p id="link-dica" className={field.hint}>Site do Vaticano, da CNBB, da RCCBRASIL ou da organização do evento. Sempre confira a informação na fonte.</p></div>
         </div>
       </fieldset>
       <div className="grid gap-5 sm:grid-cols-2">

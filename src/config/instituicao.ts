@@ -10,7 +10,7 @@ export const instituicaoProvisoria = {
   fuso: "America/Cuiaba",
   /** Vínculos institucionais exibidos como sites externos — não falamos em nome deles. */
   vinculos: [
-    { nome: "RCC Brasil", url: "https://rccbrasil.org.br/", relacao: "Movimento em nível nacional" },
+    { nome: "RCCBRASIL", url: "https://rccbrasil.org.br/", relacao: "Movimento em nível nacional" },
     { nome: "RCC Mato Grosso", url: "https://www.rccmt.com.br/", relacao: "Conselho estadual" },
   ],
 };
@@ -21,7 +21,7 @@ export const instituicaoHome: { videoDestaque: { youtubeId: string; titulo: stri
 };
 
 /**
- * Vídeos da página Multimídia: só de canais OFICIAIS (RCC Brasil, Vatican News, CNBB, arquidiocese), incorporados
+ * Vídeos da página Multimídia: só de canais OFICIAIS (RCCBRASIL, Vatican News, CNBB, arquidiocese), incorporados
  * pelo YouTube (o vídeo continua hospedado no canal de origem e só carrega após o clique).
  * Cada ID foi conferido no oEmbed do YouTube antes de entrar aqui.
  */

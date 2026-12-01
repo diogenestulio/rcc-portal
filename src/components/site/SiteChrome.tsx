@@ -87,6 +87,7 @@ export function SiteFooter() {
           <p className="font-titulo text-lg italic text-ouro-suave">Institucional</p>
           <ul className="mt-4 space-y-2.5 [&_a]:!text-marfim-texto [&_a]:no-underline [&_a:hover]:!text-ouro [&_a:hover]:underline">
             <li><Link href="/a-rcc">Quem somos</Link></li>
+            <li><Link href="/palavra-norteadora-2027">Palavra Norteadora 2027</Link></li>
             <li><Link href="/privacidade">Privacidade</Link></li>
             <li><Link href="/cookies">Cookies</Link></li>
             <li><Link href="/acessibilidade">Acessibilidade</Link></li>
@@ -109,7 +110,7 @@ export function SiteFooter() {
       </Container>
       <div className="bg-noite">
         <Container className="py-5 text-sm text-prata">
-          © {year} {INST.nomePublico}. Este portal não fala em nome da RCC Brasil, do conselho estadual nem da {INST.arquidiocese ?? "Arquidiocese"}.
+          © {year} {INST.nomePublico}. Este portal não fala em nome da RCCBRASIL, do Conselho Estadual nem da {INST.arquidiocese ?? "Arquidiocese"}.
         </Container>
       </div>
     </footer>

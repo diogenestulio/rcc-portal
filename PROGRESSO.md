@@ -27,5 +27,5 @@ Arquidiocese de Cuiabá · homologação na VPS atual (servidor próprio ao ativ
 Paleta derivada do brasão da RCC (14/11/2026, ver docs/10), retenção de 60 dias para pedidos de oração, editor de texto simples. Detalhes em `docs/13-adrs.md`.
 
 ## Ambiente local desta sessão
-- PostgreSQL em Docker: container `rcc-pg-dev`, porta 127.0.0.1:55432.
+- PostgreSQL em Docker: container `rcc-pg-dev`, porta 127.0.0.1:54329.
 - Conta de teste local: credenciais em `.env` (`DEV_ADMIN_*`, não versionado). MFA será pedido no próximo login (banco recriado).

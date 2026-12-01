@@ -3,7 +3,7 @@
 ## Desenvolvimento local
 
 ```bash
-docker run -d --name rcc-pg-dev -e POSTGRES_PASSWORD=dev_only_pw -e POSTGRES_DB=rcc_dev -p 127.0.0.1:55432:5432 postgres:17-alpine
+docker run -d --name rcc-pg-dev -e POSTGRES_PASSWORD=dev_only_pw -e POSTGRES_DB=rcc_dev -p 127.0.0.1:54329:5432 postgres:17-alpine
 cp .env.example .env    # gere BETTER_AUTH_SECRET e APP_SIGNING_KEY com: openssl rand -base64 32
 npm ci
 npm run db:migrate

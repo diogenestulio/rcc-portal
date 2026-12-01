@@ -11,13 +11,15 @@ import { cap, dateParts, fmtPublished, TZ, WEEKDAY_OPTIONS } from "@/components/
 import { IconeCalendario, IconeChama, IconeLivro, IconeMaos, IconePomba } from "@/components/site/Icones";
 import { LazyVideo } from "@/components/site/LazyVideo";
 import { instituicaoHome } from "@/config/instituicao";
+import { Arte2027, FitasChama } from "@/components/site/Palavra2027";
 
 export const dynamic = "force-dynamic";
 
-function SectionHead({ id, title, intro, href, more, claro }: { id: string; title: string; intro?: string; href?: string; more?: string; claro?: boolean }) {
+function SectionHead({ id, title, intro, href, more, claro, sobre }: { id: string; title: string; intro?: string; href?: string; more?: string; claro?: boolean; sobre?: string }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
       <div className="max-w-2xl">
+        {sobre && <p className="sobretitulo mb-3">{sobre}</p>}
         <h2 id={id} className="text-[2.1rem] sm:text-[2.7rem]">{title}</h2>
         {intro && <p className={cx("mt-2 text-lg", claro ? "text-prata" : "text-tinta-2")}>{intro}</p>}
       </div>
@@ -54,6 +56,10 @@ export default async function Home() {
         <div aria-hidden="true" className="raios -z-10" />
         <Container className="grid items-center gap-10 pb-32 pt-14 sm:pb-36 sm:pt-20 lg:grid-cols-[1.2fr_1fr] lg:pt-24">
           <div className="max-w-4xl">
+            <Link href="/palavra-norteadora-2027" className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-pessego/40 bg-bordo/70 py-1.5 pl-2 pr-4 text-sm font-semibold !text-creme no-underline transition-colors hover:border-pessego hover:bg-bordo">
+              <span aria-hidden="true" className="rounded-full bg-creme px-2 py-0.5 text-xs font-bold tracking-wide text-bordo">2027</span>
+              Palavra Norteadora: “Amamos, porque Deus nos amou primeiro”
+            </Link>
             <h1 id="destaque" className="text-monumental">Há um lugar para você rezar conosco.</h1>
             <p className="mt-7 max-w-2xl text-lg leading-relaxed text-marfim-texto sm:text-xl">
               Os Grupos de Oração se reúnem toda semana nas paróquias da Arquidiocese de Cuiabá para louvar a Deus,
@@ -102,10 +108,38 @@ export default async function Home() {
         </form>
       </Container>
 
+      {/* ───── NewStyle 2027: Palavra Norteadora do ano, na paleta da arte oficial (versão em negativo sobre o bordô) ───── */}
+      <section aria-labelledby="palavra-2027" className="aquarela-bordo relative isolate mt-16 overflow-hidden sm:mt-20">
+        <FitasChama className="-bottom-24 -right-24 -z-10 sm:-bottom-16 sm:-right-10" />
+        <div className="filete-chama" aria-hidden="true" />
+        <Container className="grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-[auto_1fr] lg:gap-16">
+          <div className="moldura-arte subir justify-self-center border border-pessego/25 bg-bordo-noite/35">
+            <Arte2027 negativo />
+          </div>
+          <div className="subir-2 max-w-2xl">
+            <p className="sobretitulo">Palavra Norteadora 2027</p>
+            <h2 id="palavra-2027" className="mt-4 text-[2.3rem] leading-[1.1] sm:text-[3.1rem]">O amor de Deus vem primeiro</h2>
+            <p className="mt-5 text-lg leading-relaxed text-white/90">
+              Em 2027, a RCC de todo o Brasil caminha com a passagem da Primeira Carta de São João discernida pelo Conselho
+              Nacional da RCCBRASIL: “Amamos, porque Deus nos amou primeiro” (cf. 1Jo 4,19).
+            </p>
+            <ul className="mt-7 grid gap-3 text-white/90 sm:grid-cols-3">
+              <li className="rounded-[var(--radius-lg)] border border-white/15 bg-white/[.06] p-4"><strong className="block font-titulo text-lg text-pessego">A cruz e as chamas</strong>O Sagrado Coração de Jesus e o Espírito Santo.</li>
+              <li className="rounded-[var(--radius-lg)] border border-white/15 bg-white/[.06] p-4"><strong className="block font-titulo text-lg text-pessego">O abraço</strong>Pessoas unidas formam um coração: a comunhão.</li>
+              <li className="rounded-[var(--radius-lg)] border border-white/15 bg-white/[.06] p-4"><strong className="block font-titulo text-lg text-pessego">As ondas</strong>O amor e a graça que transbordam sobre todos.</li>
+            </ul>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <ButtonLink href="/palavra-norteadora-2027" variant="creme">Conheça a arte e o significado</ButtonLink>
+              <Link href="/grupos" className="font-semibold">Viva a Palavra num Grupo de Oração</Link>
+            </div>
+          </div>
+        </Container>
+      </section>
+
       {/* ───── Caminhos: por onde explorar ───── */}
       <section aria-labelledby="caminhos" className="py-20 sm:py-24">
         <Container>
-          <SectionHead id="caminhos" title="Por onde começar" intro="Tudo o que a RCC da Arquidiocese oferece, a um clique." />
+          <SectionHead id="caminhos" sobre="Explore" title="Por onde começar" intro="Tudo o que a RCC da Arquidiocese oferece, a um clique." />
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
             <li className="caminho estandarte textura-losangos sobre-estandarte group rounded-[var(--radius-lg)] p-8 sm:col-span-2 lg:row-span-2">
               <IconeChama className="caminho-icone h-14 w-14 text-ouro" />
@@ -139,7 +173,7 @@ export default async function Home() {
       {/* ───── Agenda: o próximo encontro em destaque, os seguintes como calendário ───── */}
       <section aria-labelledby="proximos" className="bg-papel py-20 sm:py-24">
         <Container>
-          <SectionHead id="proximos" title="Próximos encontros" href="/agenda" more="Agenda completa" />
+          <SectionHead id="proximos" sobre="Agenda" title="Próximos encontros" href="/agenda" more="Agenda completa" />
           {!principal ? (
             <p className="mt-8 text-lg text-tinta-2">Nenhum evento publicado para os próximos dias. Os Grupos de Oração continuam se reunindo semanalmente: <Link href="/grupos">veja dias e horários</Link>.</p>
           ) : (
@@ -197,7 +231,7 @@ export default async function Home() {
       {igreja.length > 0 && (
         <section aria-labelledby="igreja" className="py-20 sm:py-24">
           <Container>
-            <SectionHead id="igreja" title="Sede" intro="Grandes encontros, campanhas e celebrações da Igreja Católica e da RCC, no Brasil e no mundo." href="/igreja-e-renovacao" more="Ver todos os acontecimentos" />
+            <SectionHead id="igreja" sobre="Igreja e Renovação" title="Sede" intro="Grandes encontros, campanhas e celebrações da Igreja Católica e da RCC, no Brasil e no mundo." href="/igreja-e-renovacao" more="Ver todos os acontecimentos" />
             <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {igreja.map((c) => <li key={c.id}><CartaoAcontecimento c={c} /></li>)}
             </ul>
@@ -223,7 +257,7 @@ export default async function Home() {
       {/* ───── Notícias ───── */}
       <section aria-labelledby="noticias" className="py-20 sm:py-24">
         <Container>
-          <SectionHead id="noticias" title="Notícias da Arquidiocese" href="/noticias" more="Todas as notícias" />
+          <SectionHead id="noticias" sobre="Acontece" title="Notícias da Arquidiocese" href="/noticias" more="Todas as notícias" />
           {!destaque ? (
             <p className="mt-8 text-lg text-tinta-2">Ainda não há notícias publicadas.</p>
           ) : (
@@ -256,7 +290,7 @@ export default async function Home() {
       <section aria-label="Formação e ministérios" className="border-y border-linha bg-marfim-2/70 py-20 sm:py-24">
         <Container className="grid gap-16 lg:grid-cols-2">
           <div>
-            <SectionHead id="formacao" title="Formação" href="/formacao" more="Ver formação" />
+            <SectionHead id="formacao" sobre="Para crescer" title="Formação" href="/formacao" more="Ver formação" />
             {formacao.length === 0 ? <p className="mt-6 text-tinta-2">Os primeiros conteúdos de formação estão em revisão.</p> : (
               <ul className="mt-6 divide-y divide-linha border-y border-linha">
                 {formacao.map((f) => (
@@ -272,7 +306,7 @@ export default async function Home() {
             )}
           </div>
           <div>
-            <SectionHead id="ministerios" title="Ministérios" href="/ministerios" more="Todos os ministérios" />
+            <SectionHead id="ministerios" sobre="Para servir" title="Ministérios" href="/ministerios" more="Todos os ministérios" />
             {ministerios.length === 0 ? <p className="mt-6 text-tinta-2">A lista de ministérios será publicada após confirmação da coordenação.</p> : (
               <ul className="mt-6 flex flex-wrap gap-3">
                 {ministerios.map((m) => (

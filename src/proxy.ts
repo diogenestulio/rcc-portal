@@ -22,7 +22,9 @@ export function proxy(request: NextRequest) {
     "frame-ancestors 'none'",
     ...(isDev ? [] : ["upgrade-insecure-requests"]),
   ].join("; ");
-  const correlationId = request.headers.get("x-correlation-id")?.slice(0, 64) || crypto.randomUUID();
+  // Só aceita o ID vindo de fora se for um identificador simples (evita texto arbitrário em logs e auditoria).
+  const recebido = request.headers.get("x-correlation-id") ?? "";
+  const correlationId = /^[A-Za-z0-9._-]{8,64}$/.test(recebido) ? recebido : crypto.randomUUID();
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
   requestHeaders.set("x-correlation-id", correlationId);

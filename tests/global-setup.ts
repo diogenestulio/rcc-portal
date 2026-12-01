@@ -3,7 +3,7 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 
 export default async function setup() {
-  const url = process.env.TEST_DATABASE_URL ?? "postgres://postgres:dev_only_pw@127.0.0.1:55432/rcc_test";
+  const url = process.env.TEST_DATABASE_URL ?? "postgres://postgres:dev_only_pw@127.0.0.1:54329/rcc_test";
   const u = new URL(url);
   const dbName = u.pathname.slice(1);
   if (!/_test$/.test(dbName)) throw new Error("Por segurança, o banco de teste precisa terminar em _test");

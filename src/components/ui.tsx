@@ -17,6 +17,10 @@ export const btn = {
   ouro: cx(btnBase, "bg-ouro text-estandarte shadow-[inset_0_-2px_0_rgb(0_0_0/.14)] hover:bg-[#ffd94a] hover:text-estandarte"),
   /** Sobre o estandarte: contorno claro. */
   claro: cx(btnBase, "border border-ouro-suave/70 text-marfim-texto hover:border-ouro hover:bg-white/5 hover:text-white"),
+  /** NewStyle 2027: goiaba (branco 6,9:1) para ações nas faixas claras do ano. */
+  chama: cx(btnBase, "bg-goiaba text-white shadow-[inset_0_-2px_0_rgb(0_0_0/.16)] hover:bg-bordo hover:text-white"),
+  /** Sobre o bordô: placa creme com texto bordô (9,3:1). */
+  creme: cx(btnBase, "bg-creme text-bordo shadow-[inset_0_-2px_0_rgb(0_0_0/.10)] hover:bg-white hover:text-bordo-noite"),
 };
 
 export function ButtonLink({ variant = "primario", className, ...p }: ComponentProps<typeof Link> & { variant?: keyof typeof btn }) {

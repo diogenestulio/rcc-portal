@@ -2,7 +2,7 @@
  * CONTEÚDO PROPOSTO para avaliação da coordenação (homologação ou desenvolvimento; nunca produção).
  * Carrega ilustrações ORIGINAIS, dois PDFs e textos do bloco "Igreja e Renovação" e da Formação, todos marcados
  * como demonstração (is_demo = true), para serem revistos, corrigidos ou descartados antes do lançamento.
- *  - Fatos (datas, lemas, links) conferidos nas fontes oficiais em 16/11/2026 (Vaticano, CNBB, RCC Brasil).
+ *  - Fatos (datas, lemas, links) conferidos nas fontes oficiais em 16/11/2026 (Vaticano, CNBB, RCCBRASIL).
  *  - Vídeo: apenas de canal oficial (RCCBRASIL), conferido no oEmbed do YouTube.
  *  - Idempotente: o que já existe (mesmo endereço ou mesma descrição de mídia) é mantido.
  * Uso: npx tsx scripts/conteudo-proposto.mts   |   na homologação: docker compose exec worker node scripts/conteudo-proposto.mjs
@@ -131,28 +131,28 @@ ${AVISO}`,
   {
     kind: "igreja", slug: "60-anos-da-renovacao-carismatica", natureza: "institucional", capa: img.sessenta, diasAtras: 4,
     titulo: "Rumo aos 60 anos da Renovação Carismática Católica",
-    resumo: "Em 2027, a RCC completa 60 anos no mundo. A RCC Brasil prepara uma peregrinação à Itália para celebrar a data.",
+    resumo: "Em 2027, a RCC completa 60 anos no mundo. A RCCBRASIL prepara uma peregrinação à Itália para celebrar a data.",
     link: "https://rccbrasil.org.br/blog/rccbrasil-organiza-peregrinacao-a-italia-para-celebrar-os-60-anos-da-renovacao-carismatica-catolica-no-mundo/",
-    fontes: "RCC Brasil (novembro de 2026). Histórico da RCC: Duquesne, EUA, 1967; chegada ao Brasil em 1969, em Campinas (SP).",
+    fontes: "RCCBRASIL (novembro de 2026). Histórico da RCC: Duquesne, EUA, 1967; chegada ao Brasil em 1969, em Campinas (SP).",
     texto: `A Renovação Carismática Católica nasceu em **1967**, nos Estados Unidos, a partir de um retiro de estudantes universitários que pediram a graça de um novo Pentecostes. Em **2027**, o movimento completa **60 anos** no mundo.
 
 No Brasil, a RCC chegou em **1969**, em Campinas (SP), e hoje está presente em todo o país, com milhares de Grupos de Oração.
 
 ## Peregrinação à Itália
 
-Para celebrar a data, a **RCC Brasil** organiza uma peregrinação à Itália. As informações oficiais estão no site da RCC Brasil, no link da fonte oficial desta página.
+Para celebrar a data, a **RCCBRASIL** organiza uma peregrinação à Itália. As informações oficiais estão no site da RCCBRASIL, no link da fonte oficial desta página.
 
 ${AVISO}`,
   },
   {
     kind: "igreja", slug: "semana-espalhar-a-chama", natureza: "noticia", capa: img.chama, diasAtras: 5,
-    titulo: "Semana Espalhar a Chama: RCC Brasil mobiliza os Grupos de Oração",
+    titulo: "Semana Espalhar a Chama: RCCBRASIL mobiliza os Grupos de Oração",
     resumo: "O projeto ligado à construção da Sede Nacional convida os grupos de todo o país a rezar e colaborar.",
     link: "https://rccbrasil.org.br/blog/rccbrasil-prepara-semana-espalhar-a-chama-para-mobilizar-grupos-de-oracao-em-todo-o-brasil/",
-    fontes: "RCC Brasil, notícia e vídeo oficial do canal RCCBRASIL.",
-    texto: `A RCC Brasil prepara a **Semana Espalhar a Chama**, que busca mobilizar os Grupos de Oração de todo o país. O projeto está ligado à construção da **Sede Nacional** da RCC e, segundo a RCC Brasil, nasceu de moções espirituais que vão além da própria obra.
+    fontes: "RCCBRASIL, notícia e vídeo oficial do canal RCCBRASIL.",
+    texto: `A RCCBRASIL prepara a **Semana Espalhar a Chama**, que busca mobilizar os Grupos de Oração de todo o país. O projeto está ligado à construção da **Sede Nacional** da RCC e, segundo a RCCBRASIL, nasceu de moções espirituais que vão além da própria obra.
 
-Assista ao vídeo oficial da RCC Brasil sobre o tema:
+Assista ao vídeo oficial da RCCBRASIL sobre o tema:
 
 [video: Moções espirituais para a Sede Nacional da RCCBRASIL](https://www.youtube.com/watch?v=OvCqsKWvyR0)
 

@@ -70,3 +70,29 @@ O coordenador pediu o símbolo junto com o logotipo, parametrizado pelo manual e
 - **Onde aparece:** o cabeçalho usa a horizontal numa placa branca; a capa usa a vertical num painel branco.
 - **Substitui a identificação só em texto** do ADR-014.
 - **Continua pendente:** confirmar com a coordenação estadual se existe o arquivo oficial da instância e, se existir, adotá-lo.
+
+## ADR-016 — NewStyle 2027: Palavra Norteadora, Manual de Redação e endurecimentos (01/12/2026)
+O coordenador enviou três manuais: Identidade Visual da RCC (o mesmo já aplicado no ADR-015), Manual de Redação da RCCBRASIL e o Manual de Aplicação da Arte da Palavra Norteadora 2027. Pediu a arte de 2027 no site, um estilo renovado e uma revisão de falhas e de segurança.
+- **Arte 2027 sem redesenho:** `scripts/marca/extrair-arte-2027.py` copia os caminhos vetoriais do PDF oficial.
+  - A versão colorida vem da capa (p. 1) e o negativo branco do quadrado bordô (p. 13).
+  - Proporção de 63% (p. 7), só as cores da p. 8, área de proteção (p. 11) e mínimo de 300 px de altura em tela (p. 12), conferido a 375 px.
+  - Nada sobre a arte, e a frase nunca é recomposta em outra fonte (p. 14).
+- **Paleta do ano como acento:** o verde institucional continua como estrutura (cabeçalho, rodapé, botões principais). A paleta 2027 entra em faixas próprias:
+  - `aquarela-bordo`: faixa na página inicial com o negativo;
+  - `aquarela-creme`: página `/palavra-norteadora-2027` com a versão colorida;
+  - selo "2027" na abertura;
+  - `filete-chama`, fitas de chama decorativas fora da área da arte e sobretítulos nas seções.
+  - Contrastes: branco/bordô 9,9; bordô/creme 9,3; goiaba/branco 6,9. Laranja só decorativo. Lighthouse: acessibilidade 100.
+- **Manual de Redação:** "RCC Brasil" passou a "RCCBRASIL" para a instância nacional (1.1); "Conselho Estadual" com iniciais maiúsculas (1.6); usa-se "Palavra Norteadora", não "tema do ano" (1.5.1).
+- **Auditoria de 01/12/2026:**
+  - 120 páginas públicas percorridas, sem link nem imagem quebrada e sem erro no console ou no servidor;
+  - ações do painel conferidas: todas exigem sessão e permissão;
+  - mídia com chave validada (sem caminho arbitrário) e PDF isolado em sandbox;
+  - texto rico escapado e sanitizado;
+  - links externos só `https`.
+- **Correção:** o `x-correlation-id` vindo de fora só é aceito se for um identificador simples (8 a 64 caracteres `A-Za-z0-9._-`); senão, é gerado outro.
+- **Riscos aceitos e registrados:**
+  - `npm audit`: 4 avisos moderados do esbuild dentro do `drizzle-kit`, que é ferramenta de desenvolvimento e não entra na imagem;
+  - a senha de acesso da homologação no nginx não tem limite de tentativas (nenhuma tentativa errada em 72 h); deixa de existir na produção;
+  - HSTS desligado até haver domínio próprio.
+- **Ambiente local:** o Windows passou a reservar a porta 55432; o banco de desenvolvimento foi para 127.0.0.1:54329, com o mesmo volume de dados.

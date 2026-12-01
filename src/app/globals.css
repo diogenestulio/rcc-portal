@@ -43,6 +43,19 @@
   --color-sol-claro: #fff6d6;
   --color-petroleo: #004058;       /* petróleo do manual (Pantone 548) */
 
+  /* NewStyle 2027 — paleta da Arte da Palavra Norteadora 2027 (Manual de Aplicação RCCBRASIL, p. 8).
+     Contrastes: branco/bordô 9,9 · branco/goiaba 6,9 · bordô/creme 9,3 · goiaba/creme 6,5 · pêssego/bordô 7,4.
+     Laranja e chama são SÓ decorativos (laranja/branco 3,0). */
+  --color-bordo: #84142c;
+  --color-bordo-noite: #5a0e1f;
+  --color-goiaba: #ae1d46;
+  --color-rosa: #cf3c66;
+  --color-laranja: #f86618;
+  --color-chama: #ff9100;
+  --color-creme: #fff7ec;
+  --color-creme-2: #fdebd6;
+  --color-pessego: #ffd8a8;
+
   /* Estados */
   --color-azul: #004058;
   --color-azul-claro: #e6f1f8;
@@ -62,7 +75,8 @@
 
   --radius-sm: 4px;
   --radius-md: 6px;
-  --radius-lg: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 22px;
 
   --text-display: clamp(2.2rem, 1.5rem + 2.6vw, 3.4rem);
   --text-display--line-height: 1.08;
@@ -197,6 +211,53 @@ a:hover { color: var(--color-marca-escuro); text-decoration-thickness: 2px; }
 @keyframes surgir { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .surgir { animation: surgir 420ms var(--ease-saida) both; }
 details[open] > .menu-painel { animation: surgir 200ms var(--ease-saida) both; }
+
+/* ───────── NewStyle 2027: a estação da Palavra Norteadora ─────────
+   O verde do estandarte segue como estrutura institucional; a paleta da arte 2027 entra como "cor do ano"
+   em faixas próprias, sempre com área de proteção em volta da arte (manual 2027, p. 11) e nunca sobre ela (p. 14). */
+.aquarela-creme {
+  background-color: var(--color-creme);
+  background-image:
+    radial-gradient(60% 55% at 0% 100%, rgb(248 102 24 / .22), transparent 70%),
+    radial-gradient(45% 40% at 100% 0%, rgb(207 60 102 / .12), transparent 70%),
+    radial-gradient(70% 60% at 85% 90%, rgb(255 145 0 / .14), transparent 70%),
+    radial-gradient(50% 50% at 30% 20%, rgb(255 255 255 / .7), transparent 70%);
+  color: var(--color-tinta);
+}
+.aquarela-bordo {
+  background-color: var(--color-bordo);
+  background-image:
+    radial-gradient(55% 70% at 100% 100%, rgb(248 102 24 / .35), transparent 70%),
+    radial-gradient(60% 60% at 88% 78%, rgb(207 60 102 / .45), transparent 70%),
+    radial-gradient(70% 80% at 0% 0%, rgb(90 14 31 / .85), transparent 70%),
+    radial-gradient(40% 50% at 40% 50%, rgb(174 29 70 / .35), transparent 70%);
+  color: #fff;
+}
+.aquarela-bordo h1, .aquarela-bordo h2, .aquarela-bordo h3 { color: #fff; }
+.aquarela-bordo a:not([class*="bg-"]) { color: var(--color-pessego); }
+.aquarela-bordo a:not([class*="bg-"]):hover { color: #fff; }
+.aquarela-bordo :where(a, button):focus-visible { outline-color: var(--color-pessego); }
+
+/* Fitas de chama (grafismo próprio, decorativo, fora da área da arte) */
+.fitas-chama { position: absolute; pointer-events: none; width: min(46rem, 80vw); aspect-ratio: 1; }
+
+/* Filete de chama: separa as faixas do ano (laranja → rosa → bordô) */
+.filete-chama { height: 3px; background: linear-gradient(90deg, var(--color-chama), var(--color-laranja) 30%, var(--color-rosa) 65%, var(--color-bordo)); }
+
+/* Rótulo curto acima dos títulos de seção */
+.sobretitulo { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--font-corpo); font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--color-marca); }
+.sobretitulo::before { content: ""; width: 1.6rem; height: 2px; background: linear-gradient(90deg, var(--color-chama), var(--color-rosa)); }
+.aquarela-bordo .sobretitulo, .estandarte .sobretitulo { color: var(--color-pessego); }
+.aquarela-creme .sobretitulo { color: var(--color-goiaba); }
+
+/* Moldura da arte: placa clara com a margem X do manual (p. 11) e altura mínima digital de 300 px (p. 12) */
+.moldura-arte { display: grid; place-items: center; padding: clamp(1.5rem, 4vw, 2.75rem); border-radius: var(--radius-xl); }
+.moldura-arte img { height: clamp(300px, 42vw, 460px); width: auto; max-width: 100%; }
+
+/* Entrada suave das faixas novas (respeita "reduzir movimento") */
+@keyframes subir { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.subir { animation: subir 700ms var(--ease-saida) both; }
+.subir-2 { animation: subir 700ms 120ms var(--ease-saida) both; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
