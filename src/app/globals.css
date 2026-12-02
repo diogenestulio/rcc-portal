@@ -12,13 +12,14 @@
  */
 @theme {
   /* Neutros (nomes históricos mantidos: "marfim" = fundo claro da página, um verde-névoa frio) */
-  --color-marfim: #f5f8f6;
-  --color-marfim-2: #e9f0ec;
+  /* Fundo creme quente (proposta de layout de 02/12/2026); o verde da RCC segue nos títulos, botões e estrutura. */
+  --color-marfim: #fbf7f1;
+  --color-marfim-2: #f3ece1;
   --color-papel: #ffffff;
   --color-tinta: #13262d;
   --color-tinta-2: #3b4c54;
   --color-tinta-3: #56666e;
-  --color-linha: #d6e1db;
+  --color-linha: #e4dccd;
 
   /* Estandarte (verde-escuro do brasão) */
   --color-estandarte: #0a3a22;
@@ -253,6 +254,36 @@ details[open] > .menu-painel { animation: surgir 200ms var(--ease-saida) both; }
 /* Moldura da arte: placa clara com a margem X do manual (p. 11) e altura mínima digital de 300 px (p. 12) */
 .moldura-arte { display: grid; place-items: center; padding: clamp(1.5rem, 4vw, 2.75rem); border-radius: var(--radius-xl); }
 .moldura-arte img { height: clamp(300px, 42vw, 460px); width: auto; max-width: 100%; }
+
+/* Abertura luminosa (02/12/2026): luz de sol desenhada em CSS — sem foto de banco de imagens. O centro da luz é
+   quase branco, onde fica a arte 2027 (fundo claro aceito, p. 13; área de proteção livre, p. 11). */
+.aurora {
+  --sol: 50% 80%;  /* celular: a arte fica embaixo do texto */
+  background-color: var(--color-creme);
+  background-image:
+    radial-gradient(closest-side at var(--sol), #fff 0 34%, rgb(255 236 205 / .95) 52%, rgb(255 196 120 / .55) 72%, rgb(255 145 0 / .18) 88%, transparent 100%),
+    radial-gradient(60% 80% at 100% 0%, rgb(248 102 24 / .22), transparent 70%),
+    radial-gradient(50% 70% at 100% 100%, rgb(207 60 102 / .12), transparent 70%),
+    radial-gradient(70% 90% at 0% 100%, rgb(253 200 0 / .12), transparent 70%);
+}
+.raios-sol {
+  position: absolute; inset: -30% -25% -30% 20%; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg at 68% 48%, rgb(255 190 90 / .22) 0deg 2.5deg, transparent 2.5deg 11deg);
+  mask-image: radial-gradient(closest-side at 68% 48%, transparent 22%, #000 35%, transparent 80%);
+  -webkit-mask-image: radial-gradient(closest-side at 68% 48%, transparent 22%, #000 35%, transparent 80%);
+  animation: raios 1800ms var(--ease-saida) both;
+}
+@media (max-width: 1023px) {
+  .raios-sol { inset: 20% -40% -30% -40%; background: repeating-conic-gradient(from 0deg at 50% 75%, rgb(255 190 90 / .22) 0deg 2.5deg, transparent 2.5deg 11deg);
+    mask-image: radial-gradient(closest-side at 50% 75%, transparent 22%, #000 35%, transparent 80%); -webkit-mask-image: radial-gradient(closest-side at 50% 75%, transparent 22%, #000 35%, transparent 80%); }
+}
+@media (min-width: 1024px) { .aurora { --sol: 74% 48%; } }
+/* Rótulo da abertura: espaçado, com traço amarelo da RCC por baixo */
+.rotulo-abertura { font-size: .85rem; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; color: var(--color-bordo); }
+.rotulo-abertura::after { content: ""; display: block; width: 3.2rem; height: 3px; margin-top: .7rem; border-radius: 2px; background: var(--color-sol); }
+/* Título de seção com linha dourada que se estende até a margem */
+.titulo-linha { display: flex; align-items: center; gap: 1.5rem; }
+.titulo-linha::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--color-ouro-suave), transparent); }
 
 /* Entrada suave das faixas novas (respeita "reduzir movimento") */
 @keyframes subir { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }

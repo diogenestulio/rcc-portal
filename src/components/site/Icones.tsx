@@ -54,3 +54,13 @@ export function IconeMaos({ className }: P) {
     </svg>
   );
 }
+
+/** Jornal — Notícias. */
+export function IconeJornal({ className }: P) {
+  return (
+    <svg {...base} className={className}>
+      <rect x="8" y="8" width="32" height="32" rx="4" />
+      <path d="M14 15h8v7h-8zM26 15h8v7h-8zM14 28h20M14 34h14" />
+    </svg>
+  );
+}

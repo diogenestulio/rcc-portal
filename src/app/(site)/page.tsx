@@ -8,10 +8,10 @@ import { filterOptions } from "@/server/groups";
 import { ministry } from "@/db/schema";
 import { Badge, ButtonLink, Container, DemoBadge, btn, cx, field } from "@/components/ui";
 import { cap, dateParts, fmtPublished, TZ, WEEKDAY_OPTIONS } from "@/components/site/format";
-import { IconeCalendario, IconeChama, IconeLivro, IconeMaos, IconePomba } from "@/components/site/Icones";
+import { IconeCalendario, IconeChama, IconeJornal, IconeLivro, IconeMaos } from "@/components/site/Icones";
 import { LazyVideo } from "@/components/site/LazyVideo";
 import { instituicaoHome } from "@/config/instituicao";
-import { Arte2027, FitasChama } from "@/components/site/Palavra2027";
+import { Arte2027 } from "@/components/site/Palavra2027";
 
 export const dynamic = "force-dynamic";
 
@@ -50,39 +50,63 @@ export default async function Home() {
 
   return (
     <>
-      {/* ───── Abertura tipográfica: sem o símbolo ampliado (o Manual da RCC preserva a unidade símbolo + logotipo e
-           proíbe o símbolo sobre grafismos). Quando houver foto autorizada de um Grupo de Oração, ela entra aqui. ───── */}
-      <section aria-labelledby="destaque" className="estandarte textura-losangos sobre-estandarte relative isolate overflow-hidden">
-        <div aria-hidden="true" className="raios -z-10" />
-        <Container className="grid items-center gap-10 pb-32 pt-14 sm:pb-36 sm:pt-20 lg:grid-cols-[1.2fr_1fr] lg:pt-24">
-          <div className="max-w-4xl">
-            <Link href="/palavra-norteadora-2027" className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-pessego/40 bg-bordo/70 py-1.5 pl-2 pr-4 text-sm font-semibold !text-creme no-underline transition-colors hover:border-pessego hover:bg-bordo">
-              <span aria-hidden="true" className="rounded-full bg-creme px-2 py-0.5 text-xs font-bold tracking-wide text-bordo">2027</span>
-              Palavra Norteadora: “Amamos, porque Deus nos amou primeiro”
-            </Link>
-            <h1 id="destaque" className="text-monumental">Há um lugar para você rezar conosco.</h1>
-            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-marfim-texto sm:text-xl">
-              Os Grupos de Oração se reúnem toda semana nas paróquias da Arquidiocese de Cuiabá para louvar a Deus,
-              ouvir a Palavra e acolher quem chega.
+      {/* ───── Abertura luminosa (proposta de 02/12/2026, ajustada aos manuais):
+           - a frase da Palavra Norteadora NÃO é recomposta em outra fonte (manual 2027, p. 14): quem a mostra é a ARTE OFICIAL;
+           - a luz é desenhada em CSS (sem foto de banco de imagens sem licença); quando houver foto autorizada, ela entra aqui;
+           - verde da RCC no título e no botão principal; bordô só no rótulo do ano. ───── */}
+      <section aria-labelledby="destaque" className="aurora relative isolate overflow-hidden border-b border-linha">
+        <div aria-hidden="true" className="raios-sol -z-10" />
+        <Container className="grid items-center gap-8 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-6 lg:py-20">
+          <div className="subir max-w-2xl">
+            <p className="rotulo-abertura">Palavra Norteadora 2027</p>
+            <h1 id="destaque" className="mt-6 text-monumental text-estandarte">
+              O amor de Deus <span className="font-titulo italic text-bordo">vem primeiro.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-tinta-2 sm:text-xl">
+              <strong className="text-tinta">“Amamos, porque Deus nos amou primeiro”</strong> (cf. 1Jo 4,19) é a Palavra que conduz
+              a RCC do Brasil em 2027. Nos Grupos de Oração da Arquidiocese de Cuiabá, há um lugar para você viver esse amor.
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <ButtonLink href="/agenda" variant="ouro">Ver a agenda</ButtonLink>
-              <ButtonLink href="/a-rcc" variant="claro">Conhecer a RCC</ButtonLink>
+            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <ButtonLink href="/grupos" className="rounded-full px-7 text-[1.05rem]">Encontrar um Grupo de Oração</ButtonLink>
+              <Link href="/agenda" className="group inline-flex items-center gap-2 border-b-2 border-marca pb-0.5 text-[1.05rem] font-semibold no-underline">
+                Ver agenda <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+              </Link>
             </div>
+            <p className="mt-6 text-sm"><Link href="/palavra-norteadora-2027" className="font-semibold">Conheça a Palavra Norteadora e os temas de 2027</Link></p>
           </div>
-          {/* Assinatura oficial completa (versão vertical, p. 24) sobre área limpa branca, sem filtros nem animação. */}
-          <figure className="w-full max-w-[26rem] justify-self-center rounded-[var(--radius-lg)] bg-white p-6 shadow-[var(--sombra-alta)] sm:p-8 lg:justify-self-end">
-            {/* eslint-disable-next-line @next/next/no-img-element -- SVG vetorial da assinatura */}
-            <img src="/marca/assinatura-vertical.svg" alt="Renovação Carismática Católica — Arquidiocese de Cuiabá" width={182} height={90} className="block h-auto w-full" />
+          <figure className="subir-2 justify-self-center lg:justify-self-end lg:pr-6">
+            <Arte2027 className="h-[clamp(300px,40vw,470px)] w-auto drop-shadow-[0_18px_30px_rgb(132_20_44/.14)]" />
           </figure>
         </Container>
-        <div aria-hidden="true" className="filete-ouro no-claro" />
       </section>
 
-      {/* ───── Buscador de grupos: sobe por cima do filete, convidando a começar ───── */}
-      <Container className="relative z-10 -mt-24 sm:-mt-28">
+      {/* ───── Participe da vida da RCC (proposta): quatro caminhos, ícones de traço verdes ───── */}
+      <section aria-labelledby="participe" className="py-14 sm:py-16">
+        <Container>
+          <h2 id="participe" className="titulo-linha text-[2.1rem] text-estandarte sm:text-[2.6rem]">Participe da vida da RCC</h2>
+          <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-ouro-suave/60">
+            {[
+              { href: "/grupos", t: "Grupos de Oração", ir: "Ver grupos", I: IconeChama },
+              { href: "/agenda", t: "Agenda de encontros", ir: "Ver calendário", I: IconeCalendario },
+              { href: "/formacao", t: "Formação", ir: "Acessar conteúdos", I: IconeLivro },
+              { href: "/noticias", t: "Notícias", ir: "Ler notícias", I: IconeJornal },
+            ].map(({ href, t, ir, I }) => (
+              <li key={href} className="caminho group relative flex items-start gap-4 lg:px-7 lg:first:pl-0 lg:last:pr-0">
+                <I className="caminho-icone h-12 w-12 shrink-0 text-marca" />
+                <div>
+                  <h3 className="text-[1.35rem] leading-tight"><Link href={href} className="text-estandarte no-underline after:absolute after:inset-0 group-hover:text-marca">{t}</Link></h3>
+                  <p aria-hidden="true" className="mt-1.5 inline-flex items-center gap-1.5 whitespace-nowrap border-b border-marca/60 font-semibold text-marca">{ir} <span className="transition-transform group-hover:translate-x-1">→</span></p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      {/* ───── Buscador de grupos ───── */}
+      <Container className="pb-6">
         <form method="get" action="/grupos" role="search" aria-labelledby="buscar-grupo"
-          className="grid gap-5 rounded-[var(--radius-lg)] border border-linha bg-papel p-6 shadow-[var(--sombra-alta)] sm:p-8 lg:grid-cols-[1.3fr_1fr_1fr_auto] lg:items-end">
+          className="grid gap-5 rounded-[var(--radius-xl)] border border-linha bg-papel p-6 shadow-[var(--sombra-alta)] sm:p-8 lg:grid-cols-[1.3fr_1fr_1fr_auto] lg:items-end">
           <div className="flex items-start gap-4 lg:pr-4">
             <IconeChama className="caminho-icone mt-1 h-10 w-10 shrink-0 text-marca" />
             <div>
@@ -104,71 +128,9 @@ export default async function Home() {
               {WEEKDAY_OPTIONS.map((d) => <option key={d.value} value={d.value}>{cap(d.label)}</option>)}
             </select>
           </div>
-          <button className={btn.primario}>Buscar grupos</button>
+          <button className={cx(btn.primario, "rounded-full")}>Buscar grupos</button>
         </form>
       </Container>
-
-      {/* ───── NewStyle 2027: Palavra Norteadora do ano, na paleta da arte oficial (versão em negativo sobre o bordô) ───── */}
-      <section aria-labelledby="palavra-2027" className="aquarela-bordo relative isolate mt-16 overflow-hidden sm:mt-20">
-        <FitasChama className="-bottom-24 -right-24 -z-10 sm:-bottom-16 sm:-right-10" />
-        <div className="filete-chama" aria-hidden="true" />
-        <Container className="grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-[auto_1fr] lg:gap-16">
-          <div className="moldura-arte subir justify-self-center border border-pessego/25 bg-bordo-noite/35">
-            <Arte2027 negativo />
-          </div>
-          <div className="subir-2 max-w-2xl">
-            <p className="sobretitulo">Palavra Norteadora 2027</p>
-            <h2 id="palavra-2027" className="mt-4 text-[2.3rem] leading-[1.1] sm:text-[3.1rem]">O amor de Deus vem primeiro</h2>
-            <p className="mt-5 text-lg leading-relaxed text-white/90">
-              Em 2027, a RCC de todo o Brasil caminha com a passagem da Primeira Carta de São João discernida pelo Conselho
-              Nacional da RCCBRASIL: “Amamos, porque Deus nos amou primeiro” (cf. 1Jo 4,19).
-            </p>
-            <ul className="mt-7 grid gap-3 text-white/90 sm:grid-cols-3">
-              <li className="rounded-[var(--radius-lg)] border border-white/15 bg-white/[.06] p-4"><strong className="block font-titulo text-lg text-pessego">A cruz e as chamas</strong>O Sagrado Coração de Jesus e o Espírito Santo.</li>
-              <li className="rounded-[var(--radius-lg)] border border-white/15 bg-white/[.06] p-4"><strong className="block font-titulo text-lg text-pessego">O abraço</strong>Pessoas unidas formam um coração: a comunhão.</li>
-              <li className="rounded-[var(--radius-lg)] border border-white/15 bg-white/[.06] p-4"><strong className="block font-titulo text-lg text-pessego">As ondas</strong>O amor e a graça que transbordam sobre todos.</li>
-            </ul>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <ButtonLink href="/palavra-norteadora-2027" variant="creme">Conheça a arte e o significado</ButtonLink>
-              <Link href="/grupos" className="font-semibold">Viva a Palavra num Grupo de Oração</Link>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* ───── Caminhos: por onde explorar ───── */}
-      <section aria-labelledby="caminhos" className="py-20 sm:py-24">
-        <Container>
-          <SectionHead id="caminhos" sobre="Explore" title="Por onde começar" intro="Tudo o que a RCC da Arquidiocese oferece, a um clique." />
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
-            <li className="caminho estandarte textura-losangos sobre-estandarte group rounded-[var(--radius-lg)] p-8 sm:col-span-2 lg:row-span-2">
-              <IconeChama className="caminho-icone h-14 w-14 text-ouro" />
-              <h3 className="mt-6 font-display text-[2.2rem] font-normal leading-tight">
-                <Link href="/grupos" className="!text-white no-underline after:absolute after:inset-0">Grupos de Oração</Link>
-              </h3>
-              <p className="mt-3 max-w-md text-lg text-marfim-texto">O coração da Renovação: louvor, Palavra e partilha toda semana, perto de você.</p>
-              <p className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-prata">
-                <span><span className="font-display text-4xl text-ouro">{totalGrupos}</span> {totalGrupos === 1 ? "grupo" : "grupos"}</span>
-                <span><span className="font-display text-4xl text-ouro">{totalMun}</span> {totalMun === 1 ? "município" : "municípios"}</span>
-              </p>
-              <p aria-hidden="true" className="mt-8 font-semibold text-ouro-suave"><span className="caminho-ir">Ver todos os grupos e o mapa</span></p>
-            </li>
-            {[
-              { href: "/agenda", t: "Agenda", d: "Retiros, encontros e formações com inscrição on-line.", I: IconeCalendario, ir: "Ver eventos" },
-              { href: "/formacao", t: "Formação", d: "Textos para crescer na fé e servir melhor.", I: IconeLivro, ir: "Ler conteúdos" },
-              { href: "/ministerios", t: "Ministérios", d: "Música, intercessão, pregação, jovens e muito mais.", I: IconePomba, ir: "Conhecer" },
-              { href: "/pedido-de-oracao", t: "Pedido de oração", d: "A equipe de intercessão reza pela sua intenção.", I: IconeMaos, ir: "Enviar pedido" },
-            ].map(({ href, t, d, I, ir }) => (
-              <li key={href} className="caminho group rounded-[var(--radius-lg)] border border-linha bg-papel p-6 hover:border-ouro-suave hover:shadow-[var(--sombra-alta)] focus-within:border-ouro-suave">
-                <I className="caminho-icone h-11 w-11 text-marca" />
-                <h3 className="mt-5 text-[1.35rem]"><Link href={href} className="text-tinta no-underline after:absolute after:inset-0 group-hover:text-marca-escuro">{t}</Link></h3>
-                <p className="mt-2 text-tinta-2">{d}</p>
-                <p aria-hidden="true" className="mt-4 font-semibold text-marca"><span className="caminho-ir">{ir}</span></p>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
 
       {/* ───── Agenda: o próximo encontro em destaque, os seguintes como calendário ───── */}
       <section aria-labelledby="proximos" className="bg-papel py-20 sm:py-24">
@@ -239,18 +201,23 @@ export default async function Home() {
         </section>
       )}
 
-      {/* ───── A Palavra: Pentecostes, a origem da Renovação ───── */}
-      <section aria-labelledby="palavra" className="estandarte textura-losangos sobre-estandarte relative isolate overflow-hidden py-24 sm:py-28">
+      {/* ───── A RCC: Pentecostes, a origem da Renovação, com a assinatura oficial vertical (p. 24) em painel branco ───── */}
+      <section aria-labelledby="palavra" className="estandarte textura-losangos sobre-estandarte relative isolate overflow-hidden py-20 sm:py-24">
         <div aria-hidden="true" className="raios -z-10 opacity-80 [inset:-30%_-10%_-30%_-10%]" />
-        <Container narrow className="text-center">
-          <div aria-hidden="true" className="mx-auto mb-10 h-3 w-3 rotate-45 bg-ouro" />
-          <h2 id="palavra" className="sr-only">A Palavra</h2>
-          <blockquote>
-            <p className="font-display text-[2.3rem] leading-[1.15] text-white sm:text-[3.4rem]">“Todos ficaram cheios do Espírito Santo.”</p>
-            <footer className="mt-5 font-titulo text-lg italic text-ouro-suave">Atos dos Apóstolos 2,4</footer>
-          </blockquote>
-          <p className="mx-auto mt-8 max-w-xl text-lg text-marfim-texto">A Renovação Carismática Católica vive a graça de Pentecostes: a experiência pessoal do amor de Deus, a oração de louvor e a vida em comunidade.</p>
-          <div className="mt-9"><ButtonLink href="/a-rcc" variant="claro">Conheça a nossa história</ButtonLink></div>
+        <Container className="grid items-center gap-12 lg:grid-cols-[1.25fr_1fr]">
+          <div>
+            <h2 id="palavra" className="sr-only">A Renovação Carismática Católica</h2>
+            <blockquote>
+              <p className="font-display text-[2.2rem] leading-[1.15] text-white sm:text-[3.1rem]">“Todos ficaram cheios do Espírito Santo.”</p>
+              <footer className="mt-4 font-titulo text-lg italic text-ouro-suave">Atos dos Apóstolos 2,4</footer>
+            </blockquote>
+            <p className="mt-7 max-w-xl text-lg text-marfim-texto">A Renovação Carismática Católica vive a graça de Pentecostes: a experiência pessoal do amor de Deus, a oração de louvor e a vida em comunidade.</p>
+            <div className="mt-8"><ButtonLink href="/a-rcc" variant="ouro" className="rounded-full px-7">Conheça a RCC</ButtonLink></div>
+          </div>
+          <figure className="w-full max-w-[24rem] justify-self-center rounded-[var(--radius-xl)] bg-white p-6 shadow-[var(--sombra-alta)] sm:p-8 lg:justify-self-end">
+            {/* eslint-disable-next-line @next/next/no-img-element -- SVG vetorial da assinatura oficial */}
+            <img src="/marca/assinatura-vertical.svg" alt="Renovação Carismática Católica — Arquidiocese de Cuiabá" width={182} height={90} className="block h-auto w-full" />
+          </figure>
         </Container>
       </section>
 

@@ -20,9 +20,11 @@ function SearchIcon() {
   return <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>;
 }
 
+/** Cabeçalho claro (proposta de 02/12/2026): fundo BRANCO, onde a assinatura oficial entra sem placa (manual RCC, p. 22).
+ *  Verde da RCC nos textos e no botão; amarelo da RCC só como traço (nunca como texto sobre o claro). */
 export function SiteHeader() {
   return (
-    <header className="estandarte sobre-estandarte sticky top-0 z-40 border-b border-white/10">
+    <header className="sticky top-0 z-40 border-b border-linha bg-papel shadow-[0_1px_0_rgb(0_0_0/.02),0_6px_18px_rgb(60_40_10/.05)]">
       <a href="#conteudo" className="skip-link">Pular para o conteúdo</a>
       <div aria-hidden="true" className="faixa-marca" />
       {env.APP_ENV !== "producao" && (
@@ -31,14 +33,14 @@ export function SiteHeader() {
         </p>
       )}
       {/* Faixa 1: assinatura oficial + ações */}
-      <Container className="flex items-center justify-between gap-4 py-3.5">
-        <Link href="/" className="shrink-0 no-underline" aria-label="Renovação Carismática Católica — Arquidiocese de Cuiabá, página inicial"><Wordmark inverse /></Link>
+      <Container className="flex items-center justify-between gap-4 py-2.5">
+        <Link href="/" className="shrink-0 no-underline" aria-label="Renovação Carismática Católica — Arquidiocese de Cuiabá, página inicial"><Wordmark /></Link>
         <div className="flex items-center gap-1 sm:gap-2">
-          <Link href="/busca" className="rounded-[var(--radius-sm)] p-3 !text-marfim-texto hover:bg-white/10 hover:!text-white" aria-label="Buscar no portal"><SearchIcon /></Link>
-          <Link href="/pedido-de-oracao" className="hidden rounded-[var(--radius-md)] border border-ouro-suave/60 px-4 py-2 text-[0.95rem] font-bold !text-ouro-suave no-underline transition-colors hover:border-ouro hover:bg-ouro hover:!text-estandarte lg:inline-block">Pedido de oração</Link>
+          <Link href="/busca" className="rounded-full p-3 !text-tinta-2 hover:bg-marca-claro hover:!text-marca-escuro" aria-label="Buscar no portal"><SearchIcon /></Link>
+          <Link href="/pedido-de-oracao" className="hidden rounded-full border-2 border-marca px-5 py-2 text-[0.98rem] font-bold !text-marca no-underline transition-colors hover:bg-marca hover:!text-white lg:inline-block">Pedido de oração</Link>
           {/* Menu móvel sem JavaScript: <details> é acessível por teclado e leitor de tela */}
           <details className="group relative lg:hidden">
-            <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 rounded-[var(--radius-sm)] px-3 font-semibold text-marfim-texto transition-colors hover:bg-white/10 hover:text-white group-open:bg-white/10 [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 rounded-full px-3 font-semibold text-tinta transition-colors hover:bg-marca-claro group-open:bg-marca-claro [&::-webkit-details-marker]:hidden">
               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
               <span className="sr-only sm:not-sr-only">Menu</span>
             </summary>
@@ -53,12 +55,12 @@ export function SiteHeader() {
         </div>
       </Container>
       {/* Faixa 2: menu principal (telas largas) */}
-      <nav aria-label="Principal" className="hidden border-t border-white/10 bg-noite/40 lg:block">
+      <nav aria-label="Principal" className="hidden border-t border-linha/70 lg:block">
         <Container>
           <ul className="flex items-center justify-between">
             {NAV.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="relative block whitespace-nowrap px-3 py-3 text-[0.98rem] font-bold tracking-[0.01em] !text-marfim-texto no-underline after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:origin-left after:scale-x-0 after:bg-ouro after:transition-transform after:duration-[var(--dur)] first:pl-0 first:after:left-0 hover:!text-white hover:after:scale-x-100">{n.label}</Link>
+                <Link href={n.href} className="relative block whitespace-nowrap px-3 py-3 text-[1.02rem] font-semibold !text-estandarte no-underline after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:origin-left after:scale-x-0 after:rounded-full after:bg-sol after:transition-transform after:duration-[var(--dur)] first:pl-0 first:after:left-0 hover:!text-marca hover:after:scale-x-100">{n.label}</Link>
               </li>
             ))}
           </ul>

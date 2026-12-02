@@ -96,3 +96,21 @@ O coordenador enviou três manuais: Identidade Visual da RCC (o mesmo já aplica
   - a senha de acesso da homologação no nginx não tem limite de tentativas (nenhuma tentativa errada em 72 h); deixa de existir na produção;
   - HSTS desligado até haver domínio próprio.
 - **Ambiente local:** o Windows passou a reservar a porta 55432; o banco de desenvolvimento foi para 127.0.0.1:54329, com o mesmo volume de dados.
+
+## ADR-017 — Layout claro da proposta do coordenador, ajustado aos manuais (02/12/2026)
+O coordenador enviou uma proposta de layout: cabeçalho claro, abertura luminosa com a Palavra Norteadora, cruz e pomba, botão bordô e a faixa "Participe da vida da RCC". Pediu para melhorá-la seguindo os manuais, com as cores da RCC predominando.
+- **Cabeçalho branco:** a assinatura oficial entra sem placa, porque o fundo é branco (manual RCC, p. 22). O menu fica em verde-escuro, com um traço amarelo da RCC no passar do mouse, e "Pedido de oração" ganha contorno verde. A ordem do menu é a definida pela coordenação; a "Loja" da proposta ficou fora porque as vendas estão desligadas.
+- **Abertura:** a frase "Amamos, porque Deus nos amou primeiro" **não** virou título em outra fonte, porque o manual 2027 proíbe isso (p. 14). Quem mostra a frase é a **arte oficial**, colorida sobre o centro claro da luz. O título é próprio ("O amor de Deus vem primeiro"); o versículo aparece citado no texto.
+- **Sem foto da proposta:** a imagem de cruz com pomba não tem licença nem autorização, então a luz foi desenhada em CSS (`.aurora`, `.raios-sol`). Uma foto autorizada pode entrar depois.
+- **Cores:** o verde da RCC fica no título, nos botões, nos links, nos ícones e nas faixas institucionais. O amarelo da RCC aparece em traços e no botão sobre o verde. O bordô e o creme da proposta ficam como complemento: o rótulo do ano, "vem primeiro" e o fundo creme.
+- **Página inicial, na ordem:**
+  - abertura;
+  - "Participe da vida da RCC": Grupos, Agenda, Formação e Notícias, com divisórias douradas;
+  - buscador de grupos;
+  - agenda;
+  - Sede;
+  - faixa verde de Pentecostes com a **assinatura vertical** em painel branco (a assinatura continua no corpo da página);
+  - notícias, formação e ministérios;
+  - pedido de oração.
+  - A faixa bordô do ADR-016 saiu da página inicial para não repetir a arte; o conteúdo dela continua em `/palavra-norteadora-2027`.
+- **Verificado:** acessibilidade 100 no Lighthouse em celular, sem rolagem lateral a 375 px, arte com 300 px no celular e 105 testes passando.
