@@ -1,0 +1,1 @@
+ALTER TABLE "prayer_group" ALTER COLUMN "parish_id" DROP NOT NULL;

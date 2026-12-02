@@ -152,7 +152,8 @@ export const prayerGroup = pgTable("prayer_group", {
   id: uuid("id").primaryKey().defaultRandom(),
   name: text("name").notNull(),
   slug: text("slug").notNull().unique(),
-  parishId: uuid("parish_id").notNull().references(() => parish.id),
+  /** Opcional: grupos vindos do cadastro nacional (SAVIC) não informam a paróquia; fica "a confirmar". */
+  parishId: uuid("parish_id").references(() => parish.id),
   municipalityId: uuid("municipality_id").notNull().references(() => municipality.id),
   regionId: uuid("region_id").references(() => region.id, { onDelete: "set null" }),
   venue: text("venue").notNull(),

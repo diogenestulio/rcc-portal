@@ -21,8 +21,8 @@ export async function searchPublic(db: DB, q: string, limit = 30): Promise<Searc
        and (to_tsvector('portuguese', f_unaccent(coalesce(r.search_text, r.title))) @@ q.tsq or f_unaccent(r.title) ilike f_unaccent(${like}))
     union all
     select 'grupo', 'grupo', g.slug, g.name, g.venue, 0.5
-      from prayer_group g join parish p on p.id = g.parish_id join municipality m on m.id = g.municipality_id
-     where g.published and g.status <> 'encerrado' and f_unaccent(g.name || ' ' || p.name || ' ' || m.name) ilike f_unaccent(${like})
+      from prayer_group g left join parish p on p.id = g.parish_id join municipality m on m.id = g.municipality_id
+     where g.published and g.status <> 'encerrado' and f_unaccent(g.name || ' ' || coalesce(p.name, '') || ' ' || g.venue || ' ' || m.name) ilike f_unaccent(${like})
     union all
     select 'evento', 'evento', e.slug, e.title, e.summary, 0.4
       from event e

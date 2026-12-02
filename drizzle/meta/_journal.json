@@ -43,6 +43,13 @@
       "when": 1795039597610,
       "tag": "0005_pagina_fixa_quem_somos",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796228163074,
+      "tag": "0006_grupo_paroquia_opcional",
+      "breakpoints": true
     }
   ]
 }

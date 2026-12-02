@@ -30,11 +30,11 @@ export default async function GrupoPage({ params, searchParams }: PageProps<"/gr
         <DemoBadge show={g.isDemo} />
       </div>
       <h1 className="mt-2 text-display font-semibold">{g.name}</h1>
-      <p className="mt-2 text-lg text-tinta-2">{g.parish} · {g.municipality}{g.region ? ` · ${g.region}` : ""}</p>
+      <p className="mt-2 text-lg text-tinta-2">{g.parish ?? "Paróquia a confirmar"} · {g.municipality}{g.region ? ` · ${g.region}` : ""}</p>
 
       {stale && (
         <div className="mt-6"><Notice tone="alerta" title="Informação a confirmar">
-          Estes dados não foram confirmados pela coordenação nos últimos meses. Antes de ir, confirme com a paróquia.
+          {g.lastConfirmedAt ? "Estes dados não foram confirmados pela coordenação nos últimos meses." : "Estes dados ainda não foram confirmados pela coordenação."} Antes de ir, confirme com a paróquia ou a comunidade.
         </Notice></div>
       )}
 

@@ -4,6 +4,8 @@ import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { ministry } from "@/db/schema";
 import { Container, DemoBadge } from "@/components/ui";
+import { sanitizeRichText } from "@/server/content";
+import { textToHtml } from "@/server/richtext";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +24,8 @@ export default async function Ministerio({ params }: PageProps<"/ministerios/[sl
       <nav aria-label="Trilha"><Link href="/ministerios">← Ministérios</Link></nav>
       <h1 className="mt-4 text-display font-semibold">{m.name} <DemoBadge show={m.isDemo} /></h1>
       {m.summary && <p className="mt-3 text-lg text-tinta-2">{m.summary}</p>}
-      {m.description && <div className="prosa mt-8">{m.description.split(/\n\s*\n/).map((par, i) => <p key={i} className="whitespace-pre-line">{par}</p>)}</div>}
+      {/* Mesmo formato simples do conteúdo (parágrafos, listas, links https), sanitizado no servidor. */}
+      {m.description && <div className="prosa mt-8" dangerouslySetInnerHTML={{ __html: sanitizeRichText(textToHtml(m.description)) }} />}
     </Container>
   );
 }

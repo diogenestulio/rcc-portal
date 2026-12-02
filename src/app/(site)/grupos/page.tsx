@@ -97,7 +97,7 @@ export default async function GruposPage({ searchParams }: PageProps<"/grupos">)
                   </div>
                 </div>
                 <p className="mt-2 font-semibold text-marca">{weekday(g.weekday)}, {hhmm(g.startTime)}{g.endTime ? ` às ${hhmm(g.endTime)}` : ""}</p>
-                <p className="text-tinta-2">{g.venue} — {g.parish}</p>
+                <p className="text-tinta-2">{g.venue}{g.parish ? ` — ${g.parish}` : ""}</p>
                 <p className="text-sm text-tinta-3">{g.municipality}{g.region ? ` · ${g.region}` : ""}{g.lastConfirmedAt ? ` · confirmado em ${fmtPublished(g.lastConfirmedAt)}` : ""}</p>
               </li>
             ))}

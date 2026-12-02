@@ -48,7 +48,7 @@ export async function mapGroups(db: DB, f: GroupFilters) {
     slug: prayerGroup.slug, name: prayerGroup.name, venue: prayerGroup.venue, weekday: prayerGroup.weekday, startTime: prayerGroup.startTime,
     lat: prayerGroup.latitude, lng: prayerGroup.longitude, municipality: municipality.name,
   }).from(prayerGroup)
-    .innerJoin(parish, eq(parish.id, prayerGroup.parishId))
+    .leftJoin(parish, eq(parish.id, prayerGroup.parishId))
     .innerJoin(municipality, eq(municipality.id, prayerGroup.municipalityId))
     .leftJoin(region, eq(region.id, prayerGroup.regionId))
     .where(and(...groupWhere(f), sql`${prayerGroup.latitude} is not null and ${prayerGroup.longitude} is not null`))
@@ -66,7 +66,7 @@ function groupWhere(f: GroupFilters): SQL[] {
     const [a, b] = PERIODS[f.periodo];
     where.push(b ? sql`${prayerGroup.startTime} >= ${a}::time and ${prayerGroup.startTime} < ${b}::time` : sql`${prayerGroup.startTime} >= ${a}::time`);
   }
-  if (f.q) where.push(sql`f_unaccent(${prayerGroup.name} || ' ' || ${parish.name} || ' ' || ${prayerGroup.venue}) ilike f_unaccent(${"%" + escapeLike(f.q) + "%"})`);
+  if (f.q) where.push(sql`f_unaccent(${prayerGroup.name} || ' ' || coalesce(${parish.name}, '') || ' ' || ${prayerGroup.venue}) ilike f_unaccent(${"%" + escapeLike(f.q) + "%"})`);
   return where;
 }
 
@@ -79,7 +79,7 @@ export async function searchGroups(db: DB, f: GroupFilters, pageSize = 20) {
     isDemo: prayerGroup.isDemo, parish: parish.name, municipality: municipality.name, region: region.name,
     total: sql<number>`count(*) over()::int`,
   }).from(prayerGroup)
-    .innerJoin(parish, eq(parish.id, prayerGroup.parishId))
+    .leftJoin(parish, eq(parish.id, prayerGroup.parishId))
     .innerJoin(municipality, eq(municipality.id, prayerGroup.municipalityId))
     .leftJoin(region, eq(region.id, prayerGroup.regionId))
     .where(and(...where))
@@ -99,7 +99,7 @@ export async function getPublicGroup(db: DB, slug: string) {
     description: prayerGroup.description, publicContact: prayerGroup.publicContact, status: prayerGroup.status, lastConfirmedAt: prayerGroup.lastConfirmedAt,
     latitude: prayerGroup.latitude, longitude: prayerGroup.longitude, isDemo: prayerGroup.isDemo,
     parish: parish.name, municipality: municipality.name, municipalitySlug: municipality.slug, region: region.name,
-  }).from(prayerGroup).innerJoin(parish, eq(parish.id, prayerGroup.parishId)).innerJoin(municipality, eq(municipality.id, prayerGroup.municipalityId))
+  }).from(prayerGroup).leftJoin(parish, eq(parish.id, prayerGroup.parishId)).innerJoin(municipality, eq(municipality.id, prayerGroup.municipalityId))
     .leftJoin(region, eq(region.id, prayerGroup.regionId)).where(and(eq(prayerGroup.slug, slug), eq(prayerGroup.published, true)));
   if (!g) return null;
   // Telefone pessoal só é público com autorização registrada.

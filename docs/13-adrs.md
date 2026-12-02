@@ -114,3 +114,30 @@ O coordenador enviou uma proposta de layout: cabeçalho claro, abertura luminosa
   - pedido de oração.
   - A faixa bordô do ADR-016 saiu da página inicial para não repetir a arte; o conteúdo dela continua em `/palavra-norteadora-2027`.
 - **Verificado:** acessibilidade 100 no Lighthouse em celular, sem rolagem lateral a 375 px, arte com 300 px no celular e 105 testes passando.
+
+## ADR-018 — Levantamento de grupos, ministérios e páginas da RCC (02/12/2026)
+O coordenador enviou o levantamento público dos Grupos de Oração (`docs/dados/grupos-savic-20261202.csv` e `pendencias-grupos-20261202.csv`). Pediu dados verídicos e textos de acordo com a Igreja.
+
+**Grupos de Oração**
+- **Validação:** os 75 grupos foram conferidos com o cadastro público da RCCBRASIL (SAVIC) em 02/12/2026. Nome, local, bairro, dia e horário estão iguais.
+- **Coordenador e paróquia:** o SAVIC não informa nenhum dos dois. Por isso a paróquia do grupo passou a ser **opcional** (migração 0006), e a página mostra "Paróquia a confirmar".
+- **Contato:** coordenador e telefone só entram pelo painel, no contato privado, com autorização do próprio coordenador (LGPD).
+- **Status:** todos entram como `a_confirmar`, sem data de confirmação. A página avisa que os dados ainda não foram confirmados.
+- **Divergências** com outra fonte (iCatólico) aparecem para o visitante como "confirme antes de ir": São José (ficha 10350), São Rafael Arcanjo (6651) e Pequena Semente (11676).
+- **Já cadastrado:** um grupo feito antes no painel, com o mesmo nome no município, é mantido e não é duplicado.
+- **Demonstração:** os grupos de demonstração foram ocultados do site; continuam no banco.
+
+**Ministérios**
+- Os 15 ministérios têm o nome oficial do Manual de Redação (1.3).
+- Os resumos foram escritos com palavras próprias a partir das páginas oficiais em rccbrasil.org.br/ministerios, com link e data da consulta.
+- Fotos e vídeos ficaram de fora: as páginas oficiais não trazem vídeo próprio de cada ministério, e as fotos não têm autorização de uso.
+- O "Serviço para os Profissionais do Reino" ficou de fora porque a página oficial não descreve o serviço.
+- Os ministérios de demonstração foram ocultados.
+
+**Páginas "A RCC"**
+- Três textos: Quem Somos, Batismo no Espírito Santo e Os carismas na vida da Igreja.
+- **Fontes:** Catecismo da Igreja Católica (n. 688, 731–732, 799–801, 1213, 1265–1266, 1285, 1302–1303, 1832, 2003–2004), Lumen Gentium 4 e 12, Christifideles Laici 24, Iuvenescit Ecclesia (2016), o documento do ICCRS "Batismo no Espírito Santo" (2012), São Paulo VI (1975), Papa Francisco (2014), CHARIS e RCCBRASIL.
+- **Status:** entram **em revisão** pelo fluxo editorial, sem publicação direta. O revisor doutrinal aprova em `/admin/conteudo` e só então o texto vai ao ar.
+- **Quem Somos:** o texto de demonstração saiu do ar. Até a aprovação, `/a-rcc` mostra "em preparação".
+
+Script: `scripts/levantamento-20261202.mts`. Não duplica dados se rodar de novo e é recusado em produção.

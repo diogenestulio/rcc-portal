@@ -71,6 +71,18 @@ Confronto com `04-matriz-requisitos.md`, `09-integracoes.md`, `07-operacao.md`, 
 | Os mesmos fluxos: **celular** | Emulação em 390 px: menu e capa sem rolagem lateral | Testar num aparelho real | Equipe RCC |
 | Os mesmos fluxos: **leitor de tela** | Roteiro pronto (`docs/19-roteiro-nvda.md`) | **Exige a equipe RCC**, de preferência alguém que use NVDA | Equipe RCC |
 
+## 5.1 Levantamento de 02/12/2026 (ADR-018)
+
+| Item | Situação | Ação restante | Responsável |
+|---|---|---|---|
+| 75 Grupos de Oração do SAVIC (Cuiabá 37, Várzea Grande 33, Nobres 2, Rosário Oeste 1, Santo Antônio de Leverger 2) | Publicados como **a confirmar**, sem paróquia nem coordenador | Confirmar cada grupo: se está ativo, a paróquia, o dia e o horário, e o coordenador com autorização para publicar o contato. Usar **Confirmar** no painel. | Coord. + responsáveis locais |
+| Fichas duplicadas no SAVIC (São José, 10350 e 15463) e grupos homônimos ("Magnificat", "São José", "Sagrada Família") | Importada só a ficha 10350 | Confirmar se são grupos distintos | Coord. |
+| Agendas divergentes (10350, 6651, 11676) e grupo itinerante (14645) | Aviso "confirme antes de ir" na página | Confirmar com o grupo | Coord. |
+| Acorizal, Barão de Melgaço e Jangada | Ausentes do SAVIC | Consultar as paróquias | Coord. |
+| Chapada dos Guimarães (5 grupos), Poconé (3) e N. Sra. do Livramento (1) estão no SAVIC | **Não importados:** pertencer à Arquidiocese não foi confirmado em fonte oficial | Confirmar o território da Arquidiocese | Coord. |
+| Páginas Quem Somos, Batismo no Espírito Santo e Carismas | **Em revisão** | O revisor doutrinal aprova e publica em `/admin/conteudo` | Revisor designado |
+| Ministérios na Arquidiocese | Descrições nacionais publicadas | Informar coordenadores locais, encontros, fotos autorizadas e vídeos oficiais | Coord. |
+
 ## 6. Demais pendências documentadas
 
 | Pendência | Necessária à 1ª publicação? | Situação |
